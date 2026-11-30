@@ -13,12 +13,11 @@ procedure Ex01_Altitude_Alert is
 
    Last_Step : constant Natural := 6;
 begin
-   Put_Line ("ALTITUDE ALERTE");
+   Put_Line ("ALTITUDE ALERT");
 
    for Step in 0 .. Last_Step loop
       declare
-         Altitude : constant Altitude_M :=
-            Altitude_M (Step) * Step_M;
+         Altitude : constant Altitude_M := Altitude_M (Step) * Step_M;
 
          Gear : constant String :=
             (if Altitude < Gear_Down_Limit then "DOWN" else "UP");
@@ -30,7 +29,7 @@ begin
          elsif Altitude < Low_Limit then
             Put ("LOW");
          elsif Altitude < Cruise_Limit then
-            Put ("Cruise");
+            Put ("CRUISE");
          else
             Put ("HIGH");
          end if;
