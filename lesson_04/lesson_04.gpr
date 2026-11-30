@@ -5,7 +5,7 @@ project Lesson_04 is
    for Object_Dir use "obj/" & Lesson_04_Config.Build_Profile;
    for Create_Missing_Dirs use "True";
    for Exec_Dir use "bin";
-   for Main use ("lesson_04.adb");
+   for Main use ("lesson_04.adb", "ex01_altitude_alert.adb");
 
    package Compiler is
       for Default_Switches ("Ada") use Lesson_04_Config.Ada_Compiler_Switches;
