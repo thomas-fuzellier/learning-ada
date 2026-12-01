@@ -6,13 +6,14 @@ procedure Ex02_Track_Report is
    type Track_Status is (Tentative, Confirmed, Coasting, Lost);
 begin
    Put_Line ("TRACK REPORT");
+
    for Status in Track_Status loop
       declare
          Code : constant String :=
             (case Status is
-               when Tentative => "TNT",
+               when Tentative =>            "TNT",
                when Confirmed | Coasting => "TRK",
-               when Lost => "LST");
+               when Lost =>                 "LST");
       begin
          Put (Status'Image & " [" & Code & "]: ");
          case Status is
@@ -22,7 +23,8 @@ begin
                Put_Line ("tracking");
             when Coasting =>
                Put_Line ("tracking, no recent plot");
-            when Lost => Put_Line ("dropped");
+            when Lost =>
+               Put_Line ("dropped");
          end case;
       end;
    end loop;
