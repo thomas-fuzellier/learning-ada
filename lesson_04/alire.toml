@@ -8,7 +8,7 @@ licenses = "MIT OR Apache-2.0 WITH LLVM-exception"
 website = ""
 tags = []
 
-executables = ["lesson_04", "ex01_altitude_alert", "ex02_track_report.adb"]
+executables = ["lesson_04", "ex01_altitude_alert", "ex02_track_report"]
 
 [build-switches]
 "*".compile_checks = "Errors"
