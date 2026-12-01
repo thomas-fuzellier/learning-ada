@@ -11,11 +11,12 @@ begin
       declare
          Code : constant String :=
             (case Status is
-               when Tentative =>            "TNT",
+               when Tentative            => "TNT",
                when Confirmed | Coasting => "TRK",
-               when Lost =>                 "LST");
+               when Lost                 => "LST");
       begin
          Put (Status'Image & " [" & Code & "]: ");
+
          case Status is
             when Tentative =>
                Put_Line ("waiting for confirmation");
