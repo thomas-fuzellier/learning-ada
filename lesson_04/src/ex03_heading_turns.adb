@@ -10,46 +10,37 @@ procedure Ex03_Heading_Turns is
    Start_Heading : constant Heading_Deg := 10;
    Heading : Heading_Deg := Start_Heading;
 
-   Turn_1 : constant Integer  := -30;
-   Turn_2 : constant Positive := 400;
-   Turn_3 : constant Integer  := -725;
-   Turn_4 : constant Positive := 190;
-   Turn_5 : constant Positive := 45;
+   Turn_1 : constant Integer := -30;
+   Turn_2 : constant Integer := 400;
+   Turn_3 : constant Integer := -725;
+   Turn_4 : constant Integer := 190;
+   Turn_5 : constant Integer := 45;
 
-   Nb_Turns : constant Positive := 5;
+   Turn_Count : constant Positive := 5;
 begin
    Put_Line ("HEADING TURNS");
    Put_Line ("Start:" & Heading'Image);
 
-   for Turns in 1 .. Nb_Turns loop
+   for Turn_Number in 1 .. Turn_Count loop
+      declare
+         Turn : constant Integer :=
+            (case Turn_Number  is
+               when 1 => Turn_1,
+               when 2 => Turn_2,
+               when 3 => Turn_3,
+               when 4 => Turn_4,
+               when 5 => Turn_5);
+      begin
+         Heading := Heading + Heading_Deg'Mod (Turn);
 
-      if Heading >= Forbidden_Sector'First and
-          then Heading <= Forbidden_Sector'Last
-      then
-         Put_Line ("FORBIDDEN SECTOR, TURNS ABORTED");
-      else
-         Put ("Turn" & Turns'Image & ":");
+         Put_Line ("Turn" & Turn_Number'Image & ":" & Turn'Image & " ->"
+           & Heading'Image);
 
-         case Turns is
-            when 1 => Put (Turn_1'Image & " ->");
-               Heading := Heading + Heading_Deg'Mod (Turn_1);
-               Put_Line (Heading'Image);
-            when 2 => Put (Turn_2'Image & " ->");
-               Heading := Heading + Heading_Deg'Mod (Turn_2);
-               Put_Line (Heading'Image);
-            when 3 => Put (Turn_3'Image & " ->");
-               Heading := Heading + Heading_Deg'Mod (Turn_3);
-               Put_Line (Heading'Image);
-            when 4 => Put (Turn_4'Image & " ->");
-               Heading := Heading + Heading_Deg'Mod (Turn_4);
-               Put_Line (Heading'Image);
-            when 5 => Put (Turn_5'Image & " ->");
-               Heading := Heading + Heading_Deg'Mod (Turn_5);
-               Put_Line (Heading'Image);
-         end case;
-
-      end if;
-
+         if Heading in Forbidden_Sector then
+            Put_Line ("FORBIDDEN SECTOR, TURNS ABORTED");
+            exit;
+         end if;
+      end;
    end loop;
 
    Put_Line ("Final heading:" & Heading'Image);
