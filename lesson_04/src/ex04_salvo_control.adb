@@ -24,8 +24,9 @@ begin
 
          Shot : Natural := 0;
       begin
-         while Shot /= Missiles_Needed loop
+         while Shot > Missiles_Needed loop
             Shot := Shot + 1;
+
             if Remaining_Missiles = 0 then
                Put_Line ("MAGAZINE EMPTY, ENGAGEMENT STOPPED");
                exit Engagement;
