@@ -5,7 +5,7 @@ use Ada.Text_IO;
 procedure Ex04_Salvo_Control is
    type Missile_Count is range 0 .. 8;
 
-   Loaded_Missiles : constant Missile_Count := 9;
+   Loaded_Missiles : constant Missile_Count := 8;
    Target_Count    : constant Positive      := 3;
 
    Remaining_Missiles : Missile_Count := Loaded_Missiles;
