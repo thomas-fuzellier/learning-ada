@@ -150,3 +150,40 @@ To repair a file, open it in VS Code, click the encoding in the status bar, then
 Before a push, `git commit --amend` replaces the last commit: use it to fix its
 message or add a forgotten file. Never amend a commit that is already pushed;
 make a new commit instead.
+
+### `cannot rebase: You have unstaged changes`
+
+**Symptom.** `git rebase -i HEAD~2`, run to reword an older commit, stops at once:
+
+```
+error: cannot rebase: You have unstaged changes.
+error: Please commit or stash them.
+```
+
+**Cause.** Some files are modified but not committed. A rebase rewrites commits and
+must be able to change the working tree, so Git requires it to be clean.
+
+**Fix.** Commit the work in progress first and count one more commit
+(`git rebase -i HEAD~3`), or run `git stash`, the rebase, then `git stash pop`.
+In the todo list, the **oldest commit is at the top**: replace `pick` with `reword` on the
+line to fix, save and close, then edit the message. The rewritten commits get new hashes:
+never rebase commits that are already pushed.
+
+### Git opens Vim
+
+**Symptom.** During `git rebase -i` or `git commit` without `-m`, the terminal shows a file
+with `pick …` and `# Commands:` lines; typing does nothing useful, and the rebase ends
+without any change.
+
+**Cause.** Vim is Git's default editor. It is modal: text is typed in insert mode only,
+and files are saved with a command.
+
+**Fix.** Use VS Code as Git's editor:
+
+```sh
+git config --global core.editor "code --wait"
+```
+
+Git then opens a tab: edit, save, and **close the tab** so that Git continues.
+If Vim is already open: `i` to insert, `Esc` to leave insert mode, `:wq` then `Enter` to
+save and quit, or `:q!` to quit without saving (then `git rebase --abort` if needed).
