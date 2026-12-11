@@ -24,7 +24,7 @@ begin
    for Turn_Number in 1 .. Turn_Count loop
       declare
          Turn : constant Integer :=
-            (case Turn_Number  is
+            (case Turn_Number is
                when 1 => Turn_1,
                when 2 => Turn_2,
                when 3 => Turn_3,
