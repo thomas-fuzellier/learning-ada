@@ -20,7 +20,7 @@ If something goes wrong, see [Troubleshooting](troubleshooting.md).
 - [x] [01 — Getting started](lesson_01/)
 - [x] [02 — Variables and scalar types](lesson_02/)
 - [x] [03 — Defining your own types](lesson_03/)
-- [ ] 04 — Control structures
+- [x] [04 — Control structures](lesson_04/)
 - [ ] 05 — Subprograms
 - [ ] 06 — Arrays and strings
 - [ ] 07 — Records
